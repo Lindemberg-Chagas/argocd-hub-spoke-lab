@@ -1,0 +1,18 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+
+# Kubeconfigs gerados pelo provider kind (contêm chave de admin dos clusters)
+terraform/*-config
+
+# Diversos
+.DS_Store
+.idea/
+.vscode/

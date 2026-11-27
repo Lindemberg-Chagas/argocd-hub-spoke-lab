@@ -1,0 +1,29 @@
+# prod: sync MANUAL (alguém aprova o deploy pela UI ou CLI do ArgoCD)
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: demo-prod
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - clusters:
+        selector:
+          matchLabels:
+            env: prod
+  template:
+    metadata:
+      name: 'demo-{{.name}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/seu-usuario-github/argocd-hub-spoke-lab.git
+        targetRevision: main
+        path: gitops/apps/demo/overlays/prod
+      destination:
+        server: '{{.server}}'
+        namespace: demo
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

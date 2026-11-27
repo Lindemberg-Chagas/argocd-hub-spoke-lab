@@ -1,0 +1,34 @@
+# sbx e staging: sync automático (prune + selfHeal)
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: demo-nonprod
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - clusters:
+        selector:
+          matchExpressions:
+            - key: env
+              operator: In
+              values: [sbx, staging]
+  template:
+    metadata:
+      name: 'demo-{{.name}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/seu-usuario-github/argocd-hub-spoke-lab.git
+        targetRevision: main
+        path: 'gitops/apps/demo/overlays/{{index .metadata.labels "env"}}'
+      destination:
+        server: '{{.server}}'
+        namespace: demo
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
