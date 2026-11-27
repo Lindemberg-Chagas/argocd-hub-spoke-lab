@@ -20,7 +20,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/seu-usuario-github/argocd-hub-spoke-lab.git
+        repoURL: https://github.com/Lindemberg-Chagas/argocd-hub-spoke-lab.git
         targetRevision: main
         path: 'gitops/apps/demo/overlays/{{index .metadata.labels "env"}}'
       destination:
